@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   inject,
@@ -26,12 +27,16 @@ export class VideoSourceComponent
 {
   private readonly sourceDirective = inject(SourceDirective);
 
+  // Explicit InputSignal<VideoSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic input */
-  readonly urls = input.required<VideoSourceSpecification['urls']>();
+  readonly urls: InputSignal<VideoSourceSpecification['urls']> =
+    input.required();
 
   /** Dynamic input */
-  readonly coordinates =
-    input.required<VideoSourceSpecification['coordinates']>();
+  readonly coordinates: InputSignal<VideoSourceSpecification['coordinates']> =
+    input.required();
 
   constructor() {
 

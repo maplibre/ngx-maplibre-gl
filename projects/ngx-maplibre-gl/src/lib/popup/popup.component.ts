@@ -2,6 +2,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  InputSignal,
   OnChanges,
   OnDestroy,
   OnInit,
@@ -52,30 +53,35 @@ export class PopupComponent implements OnChanges, OnInit, OnDestroy {
   private readonly destroyRef = inject(DestroyRef);
   private readonly mapService = inject(MapService);
 
+  // Explicit InputSignal<PopupOptions[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Init input */
-  readonly closeButton = input<PopupOptions['closeButton']>();
+  readonly closeButton: InputSignal<PopupOptions['closeButton']> = input();
 
   /** Init input */
-  readonly closeOnClick = input<PopupOptions['closeOnClick']>();
+  readonly closeOnClick: InputSignal<PopupOptions['closeOnClick']> = input();
 
   /** Init input */
-  readonly closeOnMove = input<PopupOptions['closeOnMove']>();
+  readonly closeOnMove: InputSignal<PopupOptions['closeOnMove']> = input();
 
   /** Init input */
-  readonly focusAfterOpen = input<PopupOptions['focusAfterOpen']>();
+  readonly focusAfterOpen: InputSignal<PopupOptions['focusAfterOpen']> =
+    input();
 
   /** Init input */
-  readonly anchor = input<PopupOptions['anchor']>();
+  readonly anchor: InputSignal<PopupOptions['anchor']> = input();
 
   /** Init input */
-  readonly className = input<PopupOptions['className']>();
+  readonly className: InputSignal<PopupOptions['className']> = input();
 
   /** Init input */
   readonly contentStyle = input<ContentStyle>();
 
   /** Init input */
-  readonly locationOccludedOpacity =
-    input<PopupOptions['locationOccludedOpacity']>();
+  readonly locationOccludedOpacity: InputSignal<
+    PopupOptions['locationOccludedOpacity']
+  > = input();
 
   /**
    * Dynamic input [ngx]
@@ -96,13 +102,15 @@ export class PopupComponent implements OnChanges, OnInit, OnDestroy {
   readonly offset = input<Offset>();
 
   /** Dynamic input */
-  readonly maxWidth = input<PopupOptions['maxWidth']>();
+  readonly maxWidth: InputSignal<PopupOptions['maxWidth']> = input();
 
   /** Dynamic input */
-  readonly subpixelPositioning = input<PopupOptions['subpixelPositioning']>();
+  readonly subpixelPositioning: InputSignal<
+    PopupOptions['subpixelPositioning']
+  > = input();
 
   /** Dynamic input */
-  readonly padding = input<PopupOptions['padding']>();
+  readonly padding: InputSignal<PopupOptions['padding']> = input();
 
   readonly popupClose = output<void>();
   readonly popupOpen = output<void>();

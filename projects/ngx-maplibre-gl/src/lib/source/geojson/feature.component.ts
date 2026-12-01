@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   forwardRef,
   OnDestroy,
   OnInit,
@@ -29,8 +30,13 @@ export class FeatureComponent implements OnInit, OnDestroy {
   /** Init input */
   readonly geometry = input.required<GeoJSON.GeometryObject>();
   
+  // Explicit InputSignal<...> annotation prevents TypeScript from expanding
+  // the indexed access type into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Init input */
-  readonly properties = input<GeoJSON.Feature<GeoJSON.GeometryObject>['properties']>();
+  readonly properties: InputSignal<
+    GeoJSON.Feature<GeoJSON.GeometryObject>['properties'] | undefined
+  > = input();
 
   private feature: GeoJSON.Feature<GeoJSON.GeometryObject>;
 

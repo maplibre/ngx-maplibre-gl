@@ -2,6 +2,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  InputSignal,
   OnChanges,
   OnDestroy,
   OnInit,
@@ -53,27 +54,37 @@ export class MarkerComponent implements OnChanges, OnInit, OnDestroy {
   private readonly mapService = inject(MapService);
   private readonly destroyRef = inject(DestroyRef);
 
+  // Explicit InputSignal<MarkerOptions[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Init inputs */
-  readonly offset = input<MarkerOptions['offset']>();
-  readonly anchor = input<MarkerOptions['anchor']>();
-  readonly clickTolerance = input<MarkerOptions['clickTolerance']>();
-  readonly color = input<MarkerOptions['color']>();
-  readonly scale = input<MarkerOptions['scale']>();
-  readonly opacity = input<MarkerOptions['opacity']>();
-  readonly opacityWhenCovered = input<MarkerOptions['opacityWhenCovered']>();
-  readonly subpixelPositioning = input<MarkerOptions['subpixelPositioning']>();
+  readonly offset: InputSignal<MarkerOptions['offset']> = input();
+  readonly anchor: InputSignal<MarkerOptions['anchor']> = input();
+  readonly clickTolerance: InputSignal<MarkerOptions['clickTolerance']> =
+    input();
+  readonly color: InputSignal<MarkerOptions['color']> = input();
+  readonly scale: InputSignal<MarkerOptions['scale']> = input();
+  readonly opacity: InputSignal<MarkerOptions['opacity']> = input();
+  readonly opacityWhenCovered: InputSignal<
+    MarkerOptions['opacityWhenCovered']
+  > = input();
+  readonly subpixelPositioning: InputSignal<
+    MarkerOptions['subpixelPositioning']
+  > = input();
   /** Dynamic input */
   readonly feature = input<GeoJSON.Feature<GeoJSON.Point>>();
   readonly lngLat = input<LngLatLikeOrPosition>();
-  readonly draggable = input<MarkerOptions['draggable']>();
+  readonly draggable: InputSignal<MarkerOptions['draggable']> = input();
   readonly popupShown = input<boolean, BooleanInput>(undefined, {
     transform: booleanAttribute,
   });
   readonly className = input<string>();
   readonly contentStyle = input<ContentStyle>();
-  readonly pitchAlignment = input<MarkerOptions['pitchAlignment']>();
-  readonly rotationAlignment = input<MarkerOptions['rotationAlignment']>();
-  readonly rotation = input<MarkerOptions['rotation']>();
+  readonly pitchAlignment: InputSignal<MarkerOptions['pitchAlignment']> =
+    input();
+  readonly rotationAlignment: InputSignal<MarkerOptions['rotationAlignment']> =
+    input();
+  readonly rotation: InputSignal<MarkerOptions['rotation']> = input();
 
   readonly markerDragStart = output<Marker>();
   readonly markerDragEnd = output<Marker>();

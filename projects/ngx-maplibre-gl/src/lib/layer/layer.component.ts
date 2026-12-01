@@ -1,6 +1,7 @@
 import {
   Component,
   DestroyRef,
+  InputSignal,
   OnChanges,
   OnDestroy,
   OnInit,
@@ -58,15 +59,18 @@ export class LayerComponent
   private readonly destroyRef = inject(DestroyRef);
   private readonly mapService = inject(MapService);
 
+  // Explicit InputSignal<LayerSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Init input */
-  readonly id = input.required<LayerSpecification['id']>();
-  readonly type = input.required<LayerSpecification['type']>();
+  readonly id: InputSignal<LayerSpecification['id']> = input.required();
+  readonly type: InputSignal<LayerSpecification['type']> = input.required();
   /**
    * Either the id of an existing source, or an inline source specification that
    * MapLibre adds under this layer's id.
    */
   readonly source = input<string | SourceSpecification>();
-  readonly metadata = input<LayerSpecification['metadata']>();
+  readonly metadata: InputSignal<LayerSpecification['metadata']> = input();
   readonly sourceLayer = input<string>();
 
   /**
@@ -79,11 +83,11 @@ export class LayerComponent
   });
 
   readonly filter = input<FilterSpecification>();
-  readonly layout = input<LayerSpecification['layout']>();
-  readonly paint = input<LayerSpecification['paint']>();
+  readonly layout: InputSignal<LayerSpecification['layout']> = input();
+  readonly paint: InputSignal<LayerSpecification['paint']> = input();
   readonly before = input<string>();
-  readonly minzoom = input<LayerSpecification['minzoom']>();
-  readonly maxzoom = input<LayerSpecification['maxzoom']>();
+  readonly minzoom: InputSignal<LayerSpecification['minzoom']> = input();
+  readonly maxzoom: InputSignal<LayerSpecification['maxzoom']> = input();
 
   readonly layerClick = output<MapLayerMouseEvent & EventData>();
   readonly layerDblClick = output<MapLayerMouseEvent & EventData>();

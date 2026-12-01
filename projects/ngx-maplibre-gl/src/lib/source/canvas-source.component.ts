@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   inject,
@@ -25,15 +26,19 @@ export class CanvasSourceComponent implements OnChanges {
   /** Init injections */
   private readonly sourceDirective = inject(SourceDirective);
 
+  // Explicit InputSignal<CanvasSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic input */
-  readonly coordinates =
-    input.required<CanvasSourceSpecification['coordinates']>();
+  readonly coordinates: InputSignal<CanvasSourceSpecification['coordinates']> =
+    input.required();
 
   /** Dynamic input */
-  readonly canvas = input.required<CanvasSourceSpecification['canvas']>();
+  readonly canvas: InputSignal<CanvasSourceSpecification['canvas']> =
+    input.required();
 
   /** Dynamic input */
-  readonly animate = input<CanvasSourceSpecification['animate']>();
+  readonly animate: InputSignal<CanvasSourceSpecification['animate']> = input();
 
   constructor() {
     this.sourceDirective.loadSource$

@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   inject,
@@ -25,29 +26,39 @@ export class RasterDemSourceComponent implements OnChanges {
   /** Init injections */
   private readonly sourceDirective = inject(SourceDirective);
 
+  // Explicit InputSignal<RasterDEMSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic input */
-  readonly url = input<RasterDEMSourceSpecification['url']>();
+  readonly url: InputSignal<RasterDEMSourceSpecification['url']> = input();
 
   /** Dynamic input */
-  readonly tiles = input<RasterDEMSourceSpecification['tiles']>();
+  readonly tiles: InputSignal<RasterDEMSourceSpecification['tiles']> = input();
 
   /** Dynamic input */
-  readonly bounds = input<RasterDEMSourceSpecification['bounds']>();
+  readonly bounds: InputSignal<RasterDEMSourceSpecification['bounds']> =
+    input();
 
   /** Dynamic input */
-  readonly minzoom = input<RasterDEMSourceSpecification['minzoom']>();
+  readonly minzoom: InputSignal<RasterDEMSourceSpecification['minzoom']> =
+    input();
 
   /** Dynamic input */
-  readonly maxzoom = input<RasterDEMSourceSpecification['maxzoom']>();
+  readonly maxzoom: InputSignal<RasterDEMSourceSpecification['maxzoom']> =
+    input();
 
   /** Dynamic input */
-  readonly tileSize = input<RasterDEMSourceSpecification['tileSize']>();
+  readonly tileSize: InputSignal<RasterDEMSourceSpecification['tileSize']> =
+    input();
 
   /** Dynamic input */
-  readonly attribution = input<RasterDEMSourceSpecification['attribution']>();
+  readonly attribution: InputSignal<
+    RasterDEMSourceSpecification['attribution']
+  > = input();
 
   /** Dynamic input */
-  readonly encoding = input<RasterDEMSourceSpecification['encoding']>();
+  readonly encoding: InputSignal<RasterDEMSourceSpecification['encoding']> =
+    input();
 
   constructor() {
     this.sourceDirective.loadSource$
