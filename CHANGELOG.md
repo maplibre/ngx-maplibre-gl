@@ -5,11 +5,11 @@
 ### 🐞 Bug fixes
 - _...Add new stuff here..._
 
-- fix: preserve indexed MapLibre types in emitted .d.ts declarations ([#371](https://github.com/maplibre/ngx-maplibre-gl/pull/371)) (by [@spike-rabbit](https://github.com/spike-rabbit))
 ## 22.3.2
-### ✨ Features and improvements
 
 ### 🐞 Bug fixes
+
+- fix: preserve indexed MapLibre types in emitted .d.ts declarations ([#371](https://github.com/maplibre/ngx-maplibre-gl/pull/371)) (by [@spike-rabbit](https://github.com/spike-rabbit))
 
 ## 22.3.1
 
