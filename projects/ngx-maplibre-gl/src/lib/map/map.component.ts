@@ -1,6 +1,7 @@
 import {
   Component,
   ElementRef,
+  InputSignal,
   OnChanges,
   OnDestroy,
   SimpleChanges,
@@ -89,104 +90,129 @@ export class MapComponent implements OnChanges, OnDestroy, MapEvent {
   private readonly mapService = inject(MapService);
   private readonly elementRef = inject(ElementRef);
 
+  // Explicit InputSignal<MapOptions[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Init input */
-  readonly collectResourceTiming = input<MapOptions['collectResourceTiming']>();
+  readonly collectResourceTiming: InputSignal<
+    MapOptions['collectResourceTiming']
+  > = input();
   /** Init input */
-  readonly crossSourceCollisions = input<MapOptions['crossSourceCollisions']>();
+  readonly crossSourceCollisions: InputSignal<
+    MapOptions['crossSourceCollisions']
+  > = input();
   /** Init input */
-  readonly fadeDuration = input<MapOptions['fadeDuration']>();
+  readonly fadeDuration: InputSignal<MapOptions['fadeDuration']> = input();
   /** Init input */
-  readonly hash = input<MapOptions['hash']>();
+  readonly hash: InputSignal<MapOptions['hash']> = input();
   /** Init input */
-  readonly refreshExpiredTiles = input<MapOptions['refreshExpiredTiles']>();
+  readonly refreshExpiredTiles: InputSignal<MapOptions['refreshExpiredTiles']> =
+    input();
   /** Init input */
-  readonly canvasContextAttributes =
-    input<MapOptions['canvasContextAttributes']>();
+  readonly canvasContextAttributes: InputSignal<
+    MapOptions['canvasContextAttributes']
+  > = input();
   /** Init input */
-  readonly bearingSnap = input<MapOptions['bearingSnap']>();
+  readonly bearingSnap: InputSignal<MapOptions['bearingSnap']> = input();
   /** Init input */
-  readonly interactive = input<MapOptions['interactive']>();
+  readonly interactive: InputSignal<MapOptions['interactive']> = input();
   /** Init input */
-  readonly pitchWithRotate = input<MapOptions['pitchWithRotate']>();
+  readonly pitchWithRotate: InputSignal<MapOptions['pitchWithRotate']> =
+    input();
   /** Init input */
-  readonly clickTolerance = input<MapOptions['clickTolerance']>();
+  readonly clickTolerance: InputSignal<MapOptions['clickTolerance']> = input();
   /** Init input */
-  readonly attributionControl = input<MapOptions['attributionControl']>();
+  readonly attributionControl: InputSignal<MapOptions['attributionControl']> =
+    input();
   /** Init input */
-  readonly logoPosition = input<MapOptions['logoPosition']>();
+  readonly logoPosition: InputSignal<MapOptions['logoPosition']> = input();
   /** Init input */
-  readonly maxTileCacheSize = input<MapOptions['maxTileCacheSize']>();
+  readonly maxTileCacheSize: InputSignal<MapOptions['maxTileCacheSize']> =
+    input();
   /** Init input */
-  readonly localIdeographFontFamily =
-    input<MapOptions['localIdeographFontFamily']>();
+  readonly localIdeographFontFamily: InputSignal<
+    MapOptions['localIdeographFontFamily']
+  > = input();
   /** Init input */
-  readonly trackResize = input<MapOptions['trackResize']>();
+  readonly trackResize: InputSignal<MapOptions['trackResize']> = input();
   /** Init input */
-  readonly transformRequest = input<MapOptions['transformRequest']>();
+  readonly transformRequest: InputSignal<MapOptions['transformRequest']> =
+    input();
   /** Init input */
-  readonly bounds = input<MapOptions['bounds']>();
+  readonly bounds: InputSignal<MapOptions['bounds']> = input();
   /** Init input */
-  readonly locale = input<MapOptions['locale']>();
+  readonly locale: InputSignal<MapOptions['locale']> = input();
   /** Init input */
-  readonly cooperativeGestures = input<MapOptions['cooperativeGestures']>();
+  readonly cooperativeGestures: InputSignal<MapOptions['cooperativeGestures']> =
+    input();
   /** Init input */
-  readonly cancelPendingTileRequestsWhileZooming =
-    input<MapOptions['cancelPendingTileRequestsWhileZooming']>();
+  readonly cancelPendingTileRequestsWhileZooming: InputSignal<
+    MapOptions['cancelPendingTileRequestsWhileZooming']
+  > = input();
   /** Init input */
-  readonly centerClampedToGround = input<MapOptions['centerClampedToGround']>();
+  readonly centerClampedToGround: InputSignal<
+    MapOptions['centerClampedToGround']
+  > = input();
   /** Init input */
-  readonly maplibreLogo = input<MapOptions['maplibreLogo']>();
+  readonly maplibreLogo: InputSignal<MapOptions['maplibreLogo']> = input();
   /** Init input */
-  readonly maxCanvasSize = input<MapOptions['maxCanvasSize']>();
+  readonly maxCanvasSize: InputSignal<MapOptions['maxCanvasSize']> = input();
   /** Init input */
-  readonly maxTileCacheZoomLevels =
-    input<MapOptions['maxTileCacheZoomLevels']>();
+  readonly maxTileCacheZoomLevels: InputSignal<
+    MapOptions['maxTileCacheZoomLevels']
+  > = input();
   /** Init input */
-  readonly pixelRatio = input<MapOptions['pixelRatio']>();
+  readonly pixelRatio: InputSignal<MapOptions['pixelRatio']> = input();
   /** Init input */
-  readonly rollEnabled = input<MapOptions['rollEnabled']>();
+  readonly rollEnabled: InputSignal<MapOptions['rollEnabled']> = input();
   /** Init input */
-  readonly transformCameraUpdate = input<MapOptions['transformCameraUpdate']>();
+  readonly transformCameraUpdate: InputSignal<
+    MapOptions['transformCameraUpdate']
+  > = input();
   /** Init input */
-  readonly validateStyle = input<MapOptions['validateStyle']>();
+  readonly validateStyle: InputSignal<MapOptions['validateStyle']> = input();
   /** Init input */
-  readonly reduceMotion = input<MapOptions['reduceMotion']>();
+  readonly reduceMotion: InputSignal<MapOptions['reduceMotion']> = input();
   /** Init input */
-  readonly terrainSkirtLength = input<MapOptions['terrainSkirtLength']>();
+  readonly terrainSkirtLength: InputSignal<MapOptions['terrainSkirtLength']> =
+    input();
   /** Init input */
-  readonly zoomLevelsToOverscale =
-    input<MapOptions['zoomLevelsToOverscale']>();
+  readonly zoomLevelsToOverscale: InputSignal<
+    MapOptions['zoomLevelsToOverscale']
+  > = input();
   /** Init input */
-  readonly aroundCenter = input<MapOptions['aroundCenter']>();
+  readonly aroundCenter: InputSignal<MapOptions['aroundCenter']> = input();
 
   /** Dynamic input */
-  readonly minZoom = input<MapOptions['minZoom']>();
+  readonly minZoom: InputSignal<MapOptions['minZoom']> = input();
   /** Dynamic input */
-  readonly maxZoom = input<MapOptions['maxZoom']>();
+  readonly maxZoom: InputSignal<MapOptions['maxZoom']> = input();
   /** Dynamic input */
-  readonly minPitch = input<MapOptions['minPitch']>();
+  readonly minPitch: InputSignal<MapOptions['minPitch']> = input();
   /** Dynamic input */
-  readonly maxPitch = input<MapOptions['maxPitch']>();
+  readonly maxPitch: InputSignal<MapOptions['maxPitch']> = input();
   /** Dynamic input */
-  readonly scrollZoom = input<MapOptions['scrollZoom']>();
+  readonly scrollZoom: InputSignal<MapOptions['scrollZoom']> = input();
   /** Dynamic input */
-  readonly dragRotate = input<MapOptions['dragRotate']>();
+  readonly dragRotate: InputSignal<MapOptions['dragRotate']> = input();
   /** Dynamic input */
-  readonly touchPitch = input<MapOptions['touchPitch']>();
+  readonly touchPitch: InputSignal<MapOptions['touchPitch']> = input();
   /** Dynamic input */
-  readonly touchZoomRotate = input<MapOptions['touchZoomRotate']>();
+  readonly touchZoomRotate: InputSignal<MapOptions['touchZoomRotate']> =
+    input();
   /** Dynamic input */
-  readonly doubleClickZoom = input<MapOptions['doubleClickZoom']>();
+  readonly doubleClickZoom: InputSignal<MapOptions['doubleClickZoom']> =
+    input();
   /** Dynamic input */
-  readonly keyboard = input<MapOptions['keyboard']>();
+  readonly keyboard: InputSignal<MapOptions['keyboard']> = input();
   /** Dynamic input */
-  readonly dragPan = input<MapOptions['dragPan']>();
+  readonly dragPan: InputSignal<MapOptions['dragPan']> = input();
   /** Dynamic input */
-  readonly boxZoom = input<MapOptions['boxZoom']>();
+  readonly boxZoom: InputSignal<MapOptions['boxZoom']> = input();
   /** Dynamic input */
-  readonly mapStyle = input.required<MapOptions['style']>();
+  readonly mapStyle: InputSignal<MapOptions['style']> = input.required();
   /** Dynamic input */
-  readonly maxBounds = input<MapOptions['maxBounds']>();
+  readonly maxBounds: InputSignal<MapOptions['maxBounds']> = input();
 
   /** Dynamic two-way input */
   readonly center = model<LngLatLikeOrPosition | undefined>(undefined);
@@ -199,18 +225,22 @@ export class MapComponent implements OnChanges, OnDestroy, MapEvent {
   /** Dynamic two-way input */
   readonly roll = model<number | undefined>(undefined);
   /** Dynamic input */
-  readonly fitBoundsOptions = input<MapOptions['fitBoundsOptions']>(); // First value goes to options.fitBoundsOptions. Subsequents changes are passed to fitBounds
+  readonly fitBoundsOptions: InputSignal<MapOptions['fitBoundsOptions']> =
+    input(); // First value goes to options.fitBoundsOptions. Subsequents changes are passed to fitBounds
   /** Dynamic input */
-  readonly renderWorldCopies = input<MapOptions['renderWorldCopies']>();
+  readonly renderWorldCopies: InputSignal<MapOptions['renderWorldCopies']> =
+    input();
   /** Dynamic input */
-  readonly elevation = input<MapOptions['elevation']>();
+  readonly elevation: InputSignal<MapOptions['elevation']> = input();
   /** Dynamic input */
-  readonly zoomSnap = input<MapOptions['zoomSnap']>();
+  readonly zoomSnap: InputSignal<MapOptions['zoomSnap']> = input();
   /** Dynamic input */
-  readonly anisotropicFilterPitch =
-    input<MapOptions['anisotropicFilterPitch']>();
+  readonly anisotropicFilterPitch: InputSignal<
+    MapOptions['anisotropicFilterPitch']
+  > = input();
   /** Dynamic input */
-  readonly transformConstrain = input<MapOptions['transformConstrain']>();
+  readonly transformConstrain: InputSignal<MapOptions['transformConstrain']> =
+    input();
   /** Dynamic input that is not part of the `MapOptions` object */
   readonly terrain = input<TerrainSpecification>();
   /** Dynamic input that is not part of the `MapOptions` object  */

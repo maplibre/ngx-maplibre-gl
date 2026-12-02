@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   inject,
@@ -25,15 +26,20 @@ export class VectorSourceComponent implements OnChanges {
   /** Init injections */
   private readonly sourceDirective = inject(SourceDirective);
 
+  // Explicit InputSignal<VectorSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic inputs */
-  readonly url = input<VectorSourceSpecification['url']>();
-  readonly tiles = input<VectorSourceSpecification['tiles']>();
-  readonly bounds = input<VectorSourceSpecification['bounds']>();
-  readonly scheme = input<VectorSourceSpecification['scheme']>();
-  readonly minzoom = input<VectorSourceSpecification['minzoom']>();
-  readonly maxzoom = input<VectorSourceSpecification['maxzoom']>();
-  readonly attribution = input<VectorSourceSpecification['attribution']>();
-  readonly promoteId = input<VectorSourceSpecification['promoteId']>();
+  readonly url: InputSignal<VectorSourceSpecification['url']> = input();
+  readonly tiles: InputSignal<VectorSourceSpecification['tiles']> = input();
+  readonly bounds: InputSignal<VectorSourceSpecification['bounds']> = input();
+  readonly scheme: InputSignal<VectorSourceSpecification['scheme']> = input();
+  readonly minzoom: InputSignal<VectorSourceSpecification['minzoom']> = input();
+  readonly maxzoom: InputSignal<VectorSourceSpecification['maxzoom']> = input();
+  readonly attribution: InputSignal<VectorSourceSpecification['attribution']> =
+    input();
+  readonly promoteId: InputSignal<VectorSourceSpecification['promoteId']> =
+    input();
 
   constructor() {
     this.sourceDirective.loadSource$

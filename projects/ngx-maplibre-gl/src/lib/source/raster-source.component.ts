@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   inject,
@@ -25,29 +26,34 @@ export class RasterSourceComponent implements OnChanges {
   /** Init injections */
   private readonly sourceDirective = inject(SourceDirective);
 
+  // Explicit InputSignal<RasterSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic input */
-  readonly url = input<RasterSourceSpecification['url']>();
+  readonly url: InputSignal<RasterSourceSpecification['url']> = input();
 
   /** Dynamic input */
-  readonly tiles = input<RasterSourceSpecification['tiles']>();
+  readonly tiles: InputSignal<RasterSourceSpecification['tiles']> = input();
 
   /** Dynamic input */
-  readonly bounds = input<RasterSourceSpecification['bounds']>();
+  readonly bounds: InputSignal<RasterSourceSpecification['bounds']> = input();
 
   /** Dynamic input */
-  readonly scheme = input<RasterSourceSpecification['scheme']>();
+  readonly scheme: InputSignal<RasterSourceSpecification['scheme']> = input();
 
   /** Dynamic input */
-  readonly minzoom = input<RasterSourceSpecification['minzoom']>();
+  readonly minzoom: InputSignal<RasterSourceSpecification['minzoom']> = input();
 
   /** Dynamic input */
-  readonly maxzoom = input<RasterSourceSpecification['maxzoom']>();
+  readonly maxzoom: InputSignal<RasterSourceSpecification['maxzoom']> = input();
 
   /** Dynamic input */
-  readonly tileSize = input<RasterSourceSpecification['tileSize']>();
+  readonly tileSize: InputSignal<RasterSourceSpecification['tileSize']> =
+    input();
 
   /** Dynamic input */
-  readonly attribution = input<RasterSourceSpecification['attribution']>();
+  readonly attribution: InputSignal<RasterSourceSpecification['attribution']> =
+    input();
 
   constructor() {
     this.sourceDirective.loadSource$

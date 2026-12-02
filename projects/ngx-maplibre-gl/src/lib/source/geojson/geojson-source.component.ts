@@ -1,5 +1,6 @@
 import {
   Component,
+  InputSignal,
   OnChanges,
   SimpleChanges,
   NgZone,
@@ -54,6 +55,9 @@ export class GeoJSONSourceComponent implements OnChanges {
   /** Init injection */
   private readonly ngZone = inject(NgZone);
 
+  // Explicit InputSignal<GeoJSONSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /**
    * Dynamic input
    *
@@ -61,10 +65,11 @@ export class GeoJSONSourceComponent implements OnChanges {
    * or an `async` pipe before its first emission - can be bound directly. Until
    * it arrives the source holds an empty feature collection.
    */
-  readonly data = input<GeoJSONSourceSpecification['data'] | undefined>({
-    type: 'FeatureCollection',
-    features: [],
-  });
+  readonly data: InputSignal<GeoJSONSourceSpecification['data'] | undefined> =
+    input<GeoJSONSourceSpecification['data'] | undefined>({
+      type: 'FeatureCollection',
+      features: [],
+    });
 
   /** The bound data, or an empty collection while an async value is pending. */
   private readonly resolvedData = computed<GeoJSONSourceSpecification['data']>(
@@ -72,46 +77,58 @@ export class GeoJSONSourceComponent implements OnChanges {
   );
 
   /** Dynamic input */
-  readonly maxzoom = input<GeoJSONSourceSpecification['maxzoom']>();
+  readonly maxzoom: InputSignal<GeoJSONSourceSpecification['maxzoom']> =
+    input();
 
   /** Dynamic input */
-  readonly attribution = input<GeoJSONSourceSpecification['attribution']>();
+  readonly attribution: InputSignal<GeoJSONSourceSpecification['attribution']> =
+    input();
 
   /** Dynamic input */
-  readonly buffer = input<GeoJSONSourceSpecification['buffer']>();
+  readonly buffer: InputSignal<GeoJSONSourceSpecification['buffer']> = input();
 
   /** Dynamic input */
-  readonly tolerance = input<GeoJSONSourceSpecification['tolerance']>();
+  readonly tolerance: InputSignal<GeoJSONSourceSpecification['tolerance']> =
+    input();
 
   /** Dynamic input */
-  readonly cluster = input<GeoJSONSourceSpecification['cluster']>();
+  readonly cluster: InputSignal<GeoJSONSourceSpecification['cluster']> =
+    input();
 
   /** Dynamic input */
-  readonly clusterRadius = input<GeoJSONSourceSpecification['clusterRadius']>();
+  readonly clusterRadius: InputSignal<
+    GeoJSONSourceSpecification['clusterRadius']
+  > = input();
 
   /** Dynamic input */
-  readonly clusterMaxZoom =
-    input<GeoJSONSourceSpecification['clusterMaxZoom']>();
+  readonly clusterMaxZoom: InputSignal<
+    GeoJSONSourceSpecification['clusterMaxZoom']
+  > = input();
 
   /** Dynamic input */
-  readonly clusterMinPoints =
-    input<GeoJSONSourceSpecification['clusterMinPoints']>();
+  readonly clusterMinPoints: InputSignal<
+    GeoJSONSourceSpecification['clusterMinPoints']
+  > = input();
 
   /** Dynamic input */
-  readonly clusterProperties =
-    input<GeoJSONSourceSpecification['clusterProperties']>();
+  readonly clusterProperties: InputSignal<
+    GeoJSONSourceSpecification['clusterProperties']
+  > = input();
 
   /** Dynamic input */
-  readonly lineMetrics = input<GeoJSONSourceSpecification['lineMetrics']>();
+  readonly lineMetrics: InputSignal<GeoJSONSourceSpecification['lineMetrics']> =
+    input();
 
   /** Dynamic input */
-  readonly generateId = input<GeoJSONSourceSpecification['generateId']>();
+  readonly generateId: InputSignal<GeoJSONSourceSpecification['generateId']> =
+    input();
 
   /** Dynamic input */
-  readonly promoteId = input<GeoJSONSourceSpecification['promoteId']>();
+  readonly promoteId: InputSignal<GeoJSONSourceSpecification['promoteId']> =
+    input();
 
   /** Dynamic input */
-  readonly filter = input<GeoJSONSourceSpecification['filter']>();
+  readonly filter: InputSignal<GeoJSONSourceSpecification['filter']> = input();
 
   private readonly updateFeatureDataSubject = new Subject<void>();
 

@@ -1,6 +1,7 @@
 import {
   Component,
   DestroyRef,
+  InputSignal,
   OnChanges,
   OnDestroy,
   OnInit,
@@ -31,10 +32,13 @@ export class ImageSourceComponent implements OnInit, OnDestroy, OnChanges {
   /** Init inputs */
   readonly id = input.required<string>();
 
+  // Explicit InputSignal<ImageSourceSpecification[...]> annotations prevent TypeScript
+  // from expanding indexed access types into a build-time snapshot in the emitted .d.ts.
+  // See https://github.com/maplibre/ngx-maplibre-gl/issues/368
   /** Dynamic inputs */
-  readonly url = input.required<ImageSourceSpecification['url']>();
-  readonly coordinates =
-    input.required<ImageSourceSpecification['coordinates']>();
+  readonly url: InputSignal<ImageSourceSpecification['url']> = input.required();
+  readonly coordinates: InputSignal<ImageSourceSpecification['coordinates']> =
+    input.required();
 
   readonly type: ImageSourceSpecification['type'] = 'image';
 
