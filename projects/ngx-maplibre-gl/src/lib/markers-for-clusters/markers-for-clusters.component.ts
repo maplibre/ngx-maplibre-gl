@@ -17,7 +17,7 @@ import type {
   QueryRenderedFeaturesOptions,
 } from 'maplibre-gl';
 import { fromEvent, merge } from 'rxjs';
-import { filter, startWith, switchMap } from 'rxjs/operators';
+import { filter, sample, startWith, switchMap } from 'rxjs/operators';
 import { MapService } from '../map/map.service';
 import { MarkerComponent } from '../marker/marker.component';
 import { NgTemplateOutlet } from '@angular/common';
@@ -186,26 +186,29 @@ export class MarkersForClustersComponent {
 
   constructor() {
     afterNextRender(() => {
-      const clusterDataUpdate = () =>
-        fromEvent<MapSourceDataEvent>(this.mapService.mapInstance, 'data').pipe(
-          filter(
-            (e) =>
-              e.sourceId === this.source() &&
-              e.sourceDataType !== 'metadata' &&
-              this.mapService.mapInstance.isSourceLoaded(this.source()),
-          ),
-        );
       this.mapService.mapCreated$
         .pipe(
-          switchMap(clusterDataUpdate),
-          switchMap(() =>
-            merge(
-              fromEvent(this.mapService.mapInstance, 'move'),
-              fromEvent(this.mapService.mapInstance, 'moveend'),
-            ).pipe(startWith(undefined)),
-          ),
+          switchMap(() => {
+            const map = this.mapService.mapInstance;
+            const sourceUpdates = fromEvent<MapSourceDataEvent>(map, 'sourcedata').pipe(
+              filter(
+                (event) =>
+                  event.sourceId === this.source() &&
+                  event.sourceDataType !== 'metadata',
+              ),
+            );
+            const renderedUpdates = merge(
+              sourceUpdates,
+              fromEvent(map, 'move'),
+              fromEvent(map, 'moveend'),
+            ).pipe(startWith(undefined), sample(fromEvent(map, 'render')));
+
+            return merge(renderedUpdates, fromEvent(map, 'idle')).pipe(
+              filter(() => !!map.getLayer(this.layerId)),
+            );
+          }),
+          takeUntilDestroyed(this.destroyRef),
         )
-        .pipe(takeUntilDestroyed(this.destroyRef))
         .subscribe(() => {
           this.ngZone.run(() => {
             this.updateCluster();
