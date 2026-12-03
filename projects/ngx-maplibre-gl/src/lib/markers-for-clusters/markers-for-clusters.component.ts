@@ -11,13 +11,9 @@ import {
   input,
   signal,
 } from '@angular/core';
-import type {
-  MapSourceDataEvent,
-  MarkerOptions,
-  QueryRenderedFeaturesOptions,
-} from 'maplibre-gl';
+import type { MarkerOptions, QueryRenderedFeaturesOptions } from 'maplibre-gl';
 import { fromEvent, merge } from 'rxjs';
-import { filter, startWith, switchMap } from 'rxjs/operators';
+import { filter, switchMap } from 'rxjs/operators';
 import { MapService } from '../map/map.service';
 import { MarkerComponent } from '../marker/marker.component';
 import { NgTemplateOutlet } from '@angular/common';
@@ -186,23 +182,19 @@ export class MarkersForClustersComponent {
 
   constructor() {
     afterNextRender(() => {
-      const clusterDataUpdate = () =>
-        fromEvent<MapSourceDataEvent>(this.mapService.mapInstance, 'data').pipe(
-          filter(
-            (e) =>
-              e.sourceId === this.source() &&
-              e.sourceDataType !== 'metadata' &&
-              this.mapService.mapInstance.isSourceLoaded(this.source()),
-          ),
-        );
       this.mapService.mapCreated$
         .pipe(
-          switchMap(clusterDataUpdate),
           switchMap(() =>
             merge(
               fromEvent(this.mapService.mapInstance, 'move'),
-              fromEvent(this.mapService.mapInstance, 'moveend'),
-            ).pipe(startWith(undefined)),
+              // 'idle' fires after the render that removes the parent tiles
+              // MapLibre keeps as placeholders while child tiles are loading.
+              fromEvent(this.mapService.mapInstance, 'idle'),
+            ).pipe(
+              filter(
+                () => !!this.mapService.mapInstance.getLayer(this.layerId),
+              ),
+            ),
           ),
         )
         .pipe(takeUntilDestroyed(this.destroyRef))
