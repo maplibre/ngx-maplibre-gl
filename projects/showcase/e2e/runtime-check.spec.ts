@@ -38,6 +38,7 @@ const DEMO_ROUTES = [
   'zoomto-linestring',
   'cluster-html',
   'ngx-cluster-html',
+  'ngx-cluster-expand',
   'polygon-popup-on-click',
   'custom-attribution',
   'custom-locale',

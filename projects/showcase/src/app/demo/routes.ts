@@ -362,6 +362,17 @@ export const DEMO_ROUTES: Routes = [
         },
       },
       {
+        path: 'ngx-cluster-expand',
+        loadComponent: () =>
+          import('./examples/ngx-cluster-expand.component').then(
+            (m) => m.NgxClusterExpandComponent
+          ),
+        data: {
+          label: '[NGX] Expand HTML clusters on click',
+          cat: CATEGORIES.layers,
+        },
+      },
+      {
         path: 'polygon-popup-on-click',
         loadComponent: () =>
           import('./examples/polygon-popup-on-click.component').then(
