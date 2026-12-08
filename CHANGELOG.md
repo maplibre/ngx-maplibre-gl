@@ -1,8 +1,10 @@
 ## main
 ### ✨ Features and improvements
+- feat: add the source properties the components were missing - `sparse`, `volatile` and `encoding` to `mgl-vector-source`, `volatile` to `mgl-raster-source`, and `redFactor`, `greenFactor`, `blueFactor`, `baseShift` and `volatile` to `mgl-raster-dem-source`
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- fix: type the `mapError` output with MapLibre's `ErrorEvent`, the event the map emits, instead of the DOM's `ErrorEvent`
 - _...Add new stuff here..._
 
 ## 22.3.2

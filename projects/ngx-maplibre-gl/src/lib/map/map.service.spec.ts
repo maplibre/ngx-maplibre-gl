@@ -2,6 +2,7 @@ import { vi } from 'vitest';
 import { OutputEmitterRef, NgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import {
+  ErrorEvent,
   Map,
   MapLibreEvent,
   MapBoxZoomEvent,

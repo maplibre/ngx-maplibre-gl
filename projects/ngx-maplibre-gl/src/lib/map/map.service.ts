@@ -16,7 +16,6 @@ import {
   Map as MaplibreMap,
   Marker,
   Popup,
-  type Evented,
   type AnimationOptions,
   type LayerSpecification,
   type StyleSpecification,
@@ -117,7 +116,7 @@ export class MapService {
 
   mapInstance: MaplibreMap;
   mapEvents: MapEvent;
-  private readonly subscriptionsPerInstance = new Map<Evented, Subscription[]>();
+  private readonly subscriptionsPerInstance = new Map<Popup, Subscription[]>();
   private readonly subscriptionsPerLayerId = new Map<string, Subscription[]>();
 
   private readonly mapCreated = new AsyncSubject<void>();
