@@ -55,6 +55,10 @@ export class RasterSourceComponent implements OnChanges {
   readonly attribution: InputSignal<RasterSourceSpecification['attribution']> =
     input();
 
+  /** Dynamic input */
+  readonly volatile: InputSignal<RasterSourceSpecification['volatile']> =
+    input();
+
   constructor() {
     this.sourceDirective.loadSource$
       .pipe(
@@ -78,7 +82,8 @@ export class RasterSourceComponent implements OnChanges {
       (changes.maxzoom && !changes.maxzoom.isFirstChange()) ||
       (changes.tileSize && !changes.tileSize.isFirstChange()) ||
       (changes.scheme && !changes.scheme.isFirstChange()) ||
-      (changes.attribution && !changes.attribution.isFirstChange())
+      (changes.attribution && !changes.attribution.isFirstChange()) ||
+      (changes.volatile && !changes.volatile.isFirstChange())
     ) {
       this.sourceDirective.refresh();
     }
@@ -95,6 +100,7 @@ export class RasterSourceComponent implements OnChanges {
       tileSize: this.tileSize(),
       scheme: this.scheme(),
       attribution: this.attribution(),
+      volatile: this.volatile(),
     };
   }
 }

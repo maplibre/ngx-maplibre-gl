@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import type {
   AnimationOptions,
+  ErrorEvent,
   LngLatBoundsLike,
   Map,
   MapLibreEvent,
