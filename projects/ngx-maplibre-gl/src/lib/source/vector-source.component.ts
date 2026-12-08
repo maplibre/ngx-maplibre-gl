@@ -40,6 +40,11 @@ export class VectorSourceComponent implements OnChanges {
     input();
   readonly promoteId: InputSignal<VectorSourceSpecification['promoteId']> =
     input();
+  readonly volatile: InputSignal<VectorSourceSpecification['volatile']> =
+    input();
+  readonly encoding: InputSignal<VectorSourceSpecification['encoding']> =
+    input();
+  readonly sparse: InputSignal<VectorSourceSpecification['sparse']> = input();
 
   constructor() {
     this.sourceDirective.loadSource$
@@ -63,7 +68,10 @@ export class VectorSourceComponent implements OnChanges {
       (changes.minzoom && !changes.minzoom.isFirstChange()) ||
       (changes.maxzoom && !changes.maxzoom.isFirstChange()) ||
       (changes.attribution && !changes.attribution.isFirstChange()) ||
-      (changes.promoteId && !changes.promoteId.isFirstChange())
+      (changes.promoteId && !changes.promoteId.isFirstChange()) ||
+      (changes.volatile && !changes.volatile.isFirstChange()) ||
+      (changes.encoding && !changes.encoding.isFirstChange()) ||
+      (changes.sparse && !changes.sparse.isFirstChange())
     ) {
       this.sourceDirective.refresh();
     } else if (
@@ -97,6 +105,9 @@ export class VectorSourceComponent implements OnChanges {
       maxzoom: this.maxzoom(),
       attribution: this.attribution(),
       promoteId: this.promoteId(),
+      volatile: this.volatile(),
+      encoding: this.encoding(),
+      sparse: this.sparse(),
     };
   }
 }

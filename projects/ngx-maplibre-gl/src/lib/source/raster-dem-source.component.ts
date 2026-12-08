@@ -60,6 +60,27 @@ export class RasterDemSourceComponent implements OnChanges {
   readonly encoding: InputSignal<RasterDEMSourceSpecification['encoding']> =
     input();
 
+  /** Dynamic input */
+  readonly redFactor: InputSignal<RasterDEMSourceSpecification['redFactor']> =
+    input();
+
+  /** Dynamic input */
+  readonly greenFactor: InputSignal<
+    RasterDEMSourceSpecification['greenFactor']
+  > = input();
+
+  /** Dynamic input */
+  readonly blueFactor: InputSignal<RasterDEMSourceSpecification['blueFactor']> =
+    input();
+
+  /** Dynamic input */
+  readonly baseShift: InputSignal<RasterDEMSourceSpecification['baseShift']> =
+    input();
+
+  /** Dynamic input */
+  readonly volatile: InputSignal<RasterDEMSourceSpecification['volatile']> =
+    input();
+
   constructor() {
     this.sourceDirective.loadSource$
       .pipe(
@@ -83,7 +104,12 @@ export class RasterDemSourceComponent implements OnChanges {
       (changes.maxzoom && !changes.maxzoom.isFirstChange()) ||
       (changes.tileSize && !changes.tileSize.isFirstChange()) ||
       (changes.attribution && !changes.attribution.isFirstChange()) ||
-      (changes.encoding && !changes.encoding.isFirstChange())
+      (changes.encoding && !changes.encoding.isFirstChange()) ||
+      (changes.redFactor && !changes.redFactor.isFirstChange()) ||
+      (changes.greenFactor && !changes.greenFactor.isFirstChange()) ||
+      (changes.blueFactor && !changes.blueFactor.isFirstChange()) ||
+      (changes.baseShift && !changes.baseShift.isFirstChange()) ||
+      (changes.volatile && !changes.volatile.isFirstChange())
     ) {
       this.sourceDirective.refresh();
     }
@@ -100,6 +126,11 @@ export class RasterDemSourceComponent implements OnChanges {
       tileSize: this.tileSize(),
       attribution: this.attribution(),
       encoding: this.encoding(),
+      redFactor: this.redFactor(),
+      greenFactor: this.greenFactor(),
+      blueFactor: this.blueFactor(),
+      baseShift: this.baseShift(),
+      volatile: this.volatile(),
     };
   }
 }
