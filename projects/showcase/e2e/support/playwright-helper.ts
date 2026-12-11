@@ -48,6 +48,8 @@ export class Assertable<T> {
   shouldHaveText = (text: string) =>
     expect(this.asLocator().first()).toHaveText(text);
   shouldBeEmpty = () => this.pollValue((actual) => expect(actual).toEqual([]));
+  shouldEqual = (expected: unknown) =>
+    this.pollValue((actual) => expect(actual).toEqual(expected));
 
   constructor(protected readonly target: T) {}
 
