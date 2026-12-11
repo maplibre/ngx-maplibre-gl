@@ -10,6 +10,9 @@ import {
   type FitBoundsOptions,
   GeolocateControl,
   GeolocateControlOptions,
+  type GeolocateErrorEvent,
+  type GeolocateEvent,
+  type GeolocatePositionEvent,
 } from 'maplibre-gl';
 import { MapService } from '../map/map.service';
 import { ControlComponent } from './control.component';
@@ -49,6 +52,12 @@ export class GeolocateControlDirective {
   });
 
   readonly geolocate = output<Position>();
+  readonly geolocateError = output<GeolocateErrorEvent>();
+  readonly outOfMaxBounds = output<GeolocatePositionEvent>();
+  readonly trackUserLocationStart = output<GeolocateEvent>();
+  readonly trackUserLocationEnd = output<GeolocateEvent>();
+  readonly userLocationFocus = output<GeolocateEvent>();
+  readonly userLocationLostFocus = output<GeolocateEvent>();
 
   constructor() {
     afterNextRender(() => {
@@ -68,6 +77,24 @@ export class GeolocateControlDirective {
         this.controlComponent.control.on('geolocate', (data: Position) => {
           this.geolocate.emit(data);
         });
+        this.controlComponent.control.on('error', (event) =>
+          this.geolocateError.emit(event)
+        );
+        this.controlComponent.control.on('outofmaxbounds', (event) =>
+          this.outOfMaxBounds.emit(event)
+        );
+        this.controlComponent.control.on('trackuserlocationstart', (event) =>
+          this.trackUserLocationStart.emit(event)
+        );
+        this.controlComponent.control.on('trackuserlocationend', (event) =>
+          this.trackUserLocationEnd.emit(event)
+        );
+        this.controlComponent.control.on('userlocationfocus', (event) =>
+          this.userLocationFocus.emit(event)
+        );
+        this.controlComponent.control.on('userlocationlostfocus', (event) =>
+          this.userLocationLostFocus.emit(event)
+        );
         this.mapService.addControl(
           this.controlComponent.control,
           this.controlComponent.position()

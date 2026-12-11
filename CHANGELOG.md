@@ -1,5 +1,6 @@
 ## main
 ### ✨ Features and improvements
+- feat: expose the `GeolocateControl` events on `mglGeolocate` - `geolocateError`, `outOfMaxBounds`, `trackUserLocationStart`, `trackUserLocationEnd`, `userLocationFocus` and `userLocationLostFocus` ([#376](https://github.com/maplibre/ngx-maplibre-gl/issues/376)) (by [@MathisPct](https://github.com/MathisPct))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
