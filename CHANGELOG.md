@@ -1,11 +1,16 @@
 ## main
 ### ✨ Features and improvements
-- feat: expose the `GeolocateControl` events on `mglGeolocate` - `geolocateError`, `outOfMaxBounds`, `trackUserLocationStart`, `trackUserLocationEnd`, `userLocationFocus` and `userLocationLostFocus` ([#376](https://github.com/maplibre/ngx-maplibre-gl/issues/376)) (by [@MathisPct](https://github.com/MathisPct))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- fix: `mgl-markers-for-clusters` no longer keeps the marker of an expanded cluster next to its children, by refreshing the markers on the frame drawn after a tile load or a camera stop
 - _...Add new stuff here..._
+
+## 22.3.4
+
+### 🐞 Bug fixes
+
+- fix sync HTML markers with rendered features ([#375](https://github.com/maplibre/ngx-maplibre-gl/pull/375)) (by [@MathisPct](https://github.com/MathisPct))
+- expose missing the `GeolocateControl` events on `mglGeolocate` - `geolocateError`, `outOfMaxBounds`, `trackUserLocationStart`, `trackUserLocationEnd`, `userLocationFocus` and `userLocationLostFocus` ([#376](https://github.com/maplibre/ngx-maplibre-gl/issues/376)) (by [@MathisPct](https://github.com/MathisPct))
 
 ## 22.3.3
 
