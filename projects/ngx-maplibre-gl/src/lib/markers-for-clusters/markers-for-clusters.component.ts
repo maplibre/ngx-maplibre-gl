@@ -17,7 +17,7 @@ import type {
   QueryRenderedFeaturesOptions,
 } from 'maplibre-gl';
 import { fromEvent, merge } from 'rxjs';
-import { filter, startWith, switchMap } from 'rxjs/operators';
+import { filter, switchMap, take } from 'rxjs/operators';
 import { MapService } from '../map/map.service';
 import { MarkerComponent } from '../marker/marker.component';
 import { NgTemplateOutlet } from '@angular/common';
@@ -195,14 +195,21 @@ export class MarkersForClustersComponent {
               this.mapService.mapInstance.isSourceLoaded(this.source()),
           ),
         );
+      // After a tile load or a camera stop, queryRenderedFeatures only sees
+      // the new tiles once the next frame is drawn: query on that frame.
+      const nextRender = () =>
+        fromEvent(this.mapService.mapInstance, 'render').pipe(take(1));
       this.mapService.mapCreated$
         .pipe(
           switchMap(clusterDataUpdate),
           switchMap(() =>
             merge(
+              nextRender(),
               fromEvent(this.mapService.mapInstance, 'move'),
-              fromEvent(this.mapService.mapInstance, 'moveend'),
-            ).pipe(startWith(undefined)),
+              fromEvent(this.mapService.mapInstance, 'moveend').pipe(
+                switchMap(nextRender),
+              ),
+            ),
           ),
         )
         .pipe(takeUntilDestroyed(this.destroyRef))

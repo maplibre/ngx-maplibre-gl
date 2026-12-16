@@ -123,6 +123,14 @@ export class E2eDriver {
       this.helper.when.clickBySelector('.maplibregl-ctrl-terrain-enabled'),
     clickToggleShowControlsButton: () =>
       this.helper.when.click('toggle-show-controls'),
+    clickResetZoomButton: () => this.helper.when.click('reset-zoom-button'),
+    /** Clicks the cluster marker that displays `pointCount`. */
+    clickClusterMarker: (pointCount: number) =>
+      this.get
+        .clusterMarkers()
+        .filter({ hasText: new RegExp(`^\\s*${pointCount}\\s*$`) })
+        .first()
+        .click(),
   };
 
   get = {
@@ -161,6 +169,20 @@ export class E2eDriver {
     customControlButton: () => this.helper.get.elementByTestId('custom-control'),
     fullscreenControl: () =>
       this.helper.get.element('.maplibregl-ctrl-fullscreen'),
+    clusterMarkers: () => this.helper.get.elementByTestId('cluster-marker'),
+
+    /**
+     * The labels of every HTML marker currently in the DOM - point counts for
+     * clusters, names for single points - sorted, since marker order follows
+     * the rendered features and is not meaningful.
+     */
+    markerLabels: () =>
+      this.helper.query(async () => {
+        const labels = await this.helper.get
+          .element('[data-cy="cluster-marker"], [data-cy="point-marker"]')
+          .allTextContents();
+        return labels.map((label) => label.trim()).sort();
+      }),
 
     /** Console errors and warnings the demo itself is responsible for. */
     relevantConsoleMessages: () =>

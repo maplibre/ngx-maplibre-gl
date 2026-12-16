@@ -4,6 +4,7 @@
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
+- fix: `mgl-markers-for-clusters` no longer keeps the marker of an expanded cluster next to its children, by refreshing the markers on the frame drawn after a tile load or a camera stop
 - _...Add new stuff here..._
 
 ## 22.3.3
