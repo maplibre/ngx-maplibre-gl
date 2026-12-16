@@ -1,11 +1,19 @@
 ## main
 ### ✨ Features and improvements
-- feat: expose the `GeolocateControl` events on `mglGeolocate` - `geolocateError`, `outOfMaxBounds`, `trackUserLocationStart`, `trackUserLocationEnd`, `userLocationFocus` and `userLocationLostFocus` ([#376](https://github.com/maplibre/ngx-maplibre-gl/issues/376)) (by [@MathisPct](https://github.com/MathisPct))
 - _...Add new stuff here..._
 
 ### 🐞 Bug fixes
-- fix: `mgl-markers-for-clusters` no longer keeps the marker of an expanded cluster next to its children, by refreshing the markers on the frame drawn after a tile load or a camera stop
 - _...Add new stuff here..._
+
+## 22.3.4
+### ✨ Features and improvements
+- feat: expose the `GeolocateControl` events on `mglGeolocate` - `geolocateError`, `outOfMaxBounds`, `trackUserLocationStart`, `trackUserLocationEnd`, `userLocationFocus` and `userLocationLostFocus` ([#376](https://github.com/maplibre/ngx-maplibre-gl/issues/376)) (by [@MathisPct](https://github.com/MathisPct))
+- feat(geolocate): expose GeolocateControl events as outputs ([#382](https://github.com/maplibre/ngx-maplibre-gl/pull/382)) (by [@MathisPct](https://github.com/MathisPct))
+
+### 🐞 Bug fixes
+- fix: `mgl-markers-for-clusters` no longer keeps the marker of an expanded cluster next to its children, by refreshing the markers on the frame drawn after a tile load or a camera stop
+- fix(markers-for-clusters): sync HTML markers with rendered features ([#375](https://github.com/maplibre/ngx-maplibre-gl/pull/375)) (by [@MathisPct](https://github.com/MathisPct))
+- node 26, and other packages, remove unused. ([#381](https://github.com/maplibre/ngx-maplibre-gl/pull/381)) (by [@HarelM](https://github.com/HarelM))
 
 ## 22.3.3
 
