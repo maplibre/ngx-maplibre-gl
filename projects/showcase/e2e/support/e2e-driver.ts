@@ -111,6 +111,8 @@ export class E2eDriver {
       this.helper.when.click(`lang-button-${language}`),
     clickPopupCloseButton: () =>
       this.helper.when.clickBySelector('.maplibregl-popup-close-button'),
+    focusMap: () => this.get.map().focus(),
+    clickMarkerTrigger: () => this.get.markerTrigger().click(),
     clickFromCodeRadioButton: () => this.helper.when.click('code-button'),
     clickStreetsRadioButton: () => this.helper.when.click('streets-button'),
     clickCountryNamesButton: () =>
@@ -137,6 +139,7 @@ export class E2eDriver {
     ...this.helper.get,
 
     map: () => this.helper.get.element('canvas.maplibregl-canvas'),
+    markerTrigger: () => this.helper.get.element('.maplibregl-marker button'),
 
     /**
      * Reads the map canvas back as raw RGBA pixels, re-reading on every

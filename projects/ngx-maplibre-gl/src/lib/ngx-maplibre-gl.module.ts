@@ -11,6 +11,7 @@ import { ImageComponent } from './image/image.component';
 import { LayerComponent } from './layer/layer.component';
 import { MapComponent } from './map/map.component';
 import { MarkerComponent } from './marker/marker.component';
+import { MarkerTriggerDirective } from './marker/marker-trigger.directive';
 import {
   ClusterPointDirective,
   PointDirective,
@@ -41,6 +42,7 @@ export const NgxMapLibreGLImports = [
   CanvasSourceComponent,
   FeatureComponent,
   MarkerComponent,
+  MarkerTriggerDirective,
   PopupComponent,
   ControlComponent,
   FullscreenControlDirective,

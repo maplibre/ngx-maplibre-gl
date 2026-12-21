@@ -1,7 +1,7 @@
 import { createSpyObj, type SpyObj } from '../../testing/spy-obj';
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { PointLike } from 'maplibre-gl';
+import { Marker, type PointLike } from 'maplibre-gl';
 import { of } from 'rxjs';
 import { MapService } from '../map/map.service';
 import { MarkerComponent } from './marker.component';
@@ -44,6 +44,7 @@ describe('MarkerComponent', () => {
 
   beforeEach(async () => {
     mapServiceStub = getMapServiceStub();
+    mapServiceStub.addMarker.mockReturnValue(new Marker());
 
     await TestBed.configureTestingModule({
       imports: [MarkerTestComponent],
