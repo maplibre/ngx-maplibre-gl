@@ -45,6 +45,9 @@ export class Assertable<T> {
   shouldExist = () => expect(this.asLocator().first()).toBeAttached();
   shouldNotExist = () => expect(this.asLocator()).toHaveCount(0);
   shouldBeVisible = () => expect(this.asLocator().first()).toBeVisible();
+  shouldBeFocused = () => expect(this.asLocator()).toBeFocused();
+  shouldHaveAccessibleName = (name: string) =>
+    expect(this.asLocator()).toHaveAccessibleName(name);
   shouldHaveText = (text: string) =>
     expect(this.asLocator().first()).toHaveText(text);
   shouldBeEmpty = () => this.pollValue((actual) => expect(actual).toEqual([]));
@@ -119,6 +122,17 @@ export class PlaywrightHelper {
   };
 
   public when = {
+    press: (key: string) => this.page.keyboard.press(key),
+    makePageScrollable: () =>
+      this.page.evaluate(() => {
+        document.documentElement.style.overflowY = 'scroll';
+        document.body.style.minHeight = '200vh';
+        document.body.style.overflow = 'visible';
+        if (document.documentElement.scrollHeight <= window.innerHeight) {
+          throw new Error('Expected a scrollable document');
+        }
+        window.scrollTo(0, 0);
+      }),
     visit: (url: string) => this.page.goto(url),
 
     wait: (ms: number) => this.page.waitForTimeout(ms),
@@ -135,6 +149,8 @@ export class PlaywrightHelper {
   };
 
   public get = {
+    scrollPosition: () =>
+      this.query(() => this.page.evaluate(() => window.scrollY)),
     element: (selector: string) => this.page.locator(selector),
 
     elementByTestId: (testId: string) => this.testId(testId),

@@ -10,6 +10,7 @@ import {
   ViewEncapsulation,
   afterNextRender,
   booleanAttribute,
+  contentChild,
   inject,
   input,
   output,
@@ -21,6 +22,7 @@ import type { LngLatLikeOrPosition } from '../map/map.types';
 import { MapService } from '../map/map.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { BooleanInput, ContentStyle } from '../shared/utils/types';
+import { MarkerTriggerDirective } from './marker-trigger.directive';
 
 /**
  * `mgl-marker` - a marker component
@@ -32,9 +34,10 @@ import type { BooleanInput, ContentStyle } from '../shared/utils/types';
  * ```html
  * ...
  * <mgl-map ...>
- *   <mgl-marker [lngLat]="[-66.324462890625, -16.024695711685304]">
- *     <div (click)="alert('Foo')" class="marker">Hello</div>
+ *   <mgl-marker #marker [lngLat]="[-66.324462890625, -16.024695711685304]">
+ *     <button mglMarkerTrigger type="button">Show details</button>
  *   </mgl-marker>
+ *   <mgl-popup [marker]="marker">Location details</mgl-popup>
  * </mgl-map>
  * ```
  *
@@ -43,7 +46,12 @@ import type { BooleanInput, ContentStyle } from '../shared/utils/types';
 @Component({
   selector: 'mgl-marker',
   template: `
-    <div [class]="className()" [style]="contentStyle()" #content>
+    <div
+      #content
+      [class]="className()"
+      [style]="contentStyle()"
+      [attr.tabindex]="trigger() ? -1 : undefined"
+    >
       <ng-content />
     </div>
   `,
@@ -86,11 +94,16 @@ export class MarkerComponent implements OnChanges, OnInit, OnDestroy {
     input();
   readonly rotation: InputSignal<MarkerOptions['rotation']> = input();
 
+  /** Original click, including native keyboard activation. */
+  readonly markerClick = output<MouseEvent>();
   readonly markerDragStart = output<Marker>();
   readonly markerDragEnd = output<Marker>();
   readonly markerDrag = output<Marker>();
 
   readonly content = viewChild.required<ElementRef<HTMLDivElement>>('content');
+  protected readonly trigger = contentChild(MarkerTriggerDirective, {
+    read: ElementRef<HTMLButtonElement>,
+  });
 
   readonly markerInstance = signal<Marker | null>(null);
 
@@ -123,6 +136,10 @@ export class MarkerComponent implements OnChanges, OnInit, OnDestroy {
               markerDragEnd: this.markerDragEnd,
             },
           });
+          const click = marker.on('click', ({ originalEvent }) =>
+            this.onMarkerClick(marker, originalEvent),
+          );
+          this.destroyRef.onDestroy(() => click.unsubscribe());
           this.markerInstance.set(marker);
         });
     });
@@ -171,6 +188,22 @@ export class MarkerComponent implements OnChanges, OnInit, OnDestroy {
     if (changes.rotation && !changes.rotation.isFirstChange()) {
       markerInstance.setRotation(changes.rotation.currentValue);
     }
+  }
+
+  private onMarkerClick(marker: Marker, event: MouseEvent) {
+    const button = this.trigger()?.nativeElement;
+    // MapLibre can reject a keyboard click based on the last pointer position.
+    // Toggle directly and keep the map from handling the same click twice.
+    if (
+      event.detail === 0 &&
+      button &&
+      event.composedPath().includes(button) &&
+      marker.getPopup()
+    ) {
+      event.stopPropagation();
+      marker.togglePopup();
+    }
+    this.markerClick.emit(event);
   }
 
   removeMarker() {

@@ -2,6 +2,7 @@ import { createSpyObj, type SpyObj } from '../../testing/spy-obj';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
+import { Marker, Popup } from 'maplibre-gl';
 import { MapService } from '../map/map.service';
 import { MarkerComponent } from '../marker/marker.component';
 import { PopupComponent } from './popup.component';
@@ -43,8 +44,8 @@ describe('PopupComponent', () => {
 
   beforeEach(async () => {
     mapServiceStub = getMapServiceStub();
-    mapServiceStub.createPopup.mockReturnValue({} as any);
-    mapServiceStub.addMarker.mockReturnValue({} as any);
+    mapServiceStub.createPopup.mockReturnValue(new Popup());
+    mapServiceStub.addMarker.mockReturnValue(new Marker());
     await TestBed.configureTestingModule({
       imports: [MarkerPopupTestComponent],
     })
